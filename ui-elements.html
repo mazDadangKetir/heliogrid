@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Elements | HelioGrid</title>
+  <meta name="description" content="HelioGrid design system: amber/teal color tokens, typography, buttons, badges, KPI cards, forms, charts, and searchable icons.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('heliogrid-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23071a1f'/%3E%3Ccircle cx='50' cy='50' r='17' fill='%23f59e0b'/%3E%3Cg stroke='%23fbbf24' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M50 12v10M50 78v10M12 50h10M78 50h10M23 23l7 7M70 70l7 7M77 23l-7 7M30 70l-7 7'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/apexcharts.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <aside class="hg-sidebar" id="helioSidebar" aria-label="Main navigation">
+    <div class="brand-box">
+      <div class="brand-icon" aria-hidden="true"><i class="bi bi-sun-fill"></i></div>
+      <div class="d-flex flex-column lh-1">
+        <span class="fs-5 fw-bold text-white">HELIO<span style="color:#fbbf24">GRID</span></span>
+        <small style="font-size:.65rem;color:#9db8b2">Solar & Microgrid SCADA</small>
+      </div>
+    </div>
+    <div class="hg-nav-label">Power Operations</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i><span>Control Center</span></a>
+      <a class="nav-link" href="solar-arrays.html"><i class="bi bi-grid-3x3-gap"></i><span>PV Arrays & Strings</span><span class="nav-badge">3</span></a>
+      <a class="nav-link" href="panel-detail.html"><i class="bi bi-graph-up"></i><span>Panel Detail</span></a>
+    </nav>
+    <div class="hg-nav-label">Energy & Finance</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="battery-storage.html"><i class="bi bi-battery-charging"></i><span>BESS Storage</span></a>
+      <a class="nav-link" href="energy-billing.html"><i class="bi bi-currency-dollar"></i><span>Energy Billing</span></a>
+      <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+    </nav>
+    <div class="hg-nav-label">System</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+      <a class="nav-link active" href="ui-elements.html" aria-current="page"><i class="bi bi-palette"></i><span>UI Elements</span></a>
+      <a class="nav-link" href="documentation.html"><i class="bi bi-journal-code"></i><span>Documentation</span></a>
+    </nav>
+    <div class="hg-sidebar-foot">
+      <div class="d-flex align-items-center gap-2 mb-1"><span class="pulse-indicator"></span><strong class="text-white">Grid synchronized</strong></div>
+      <div>BESS <span data-kpi="soc">86</span>% · 430 kWh stored<br>Export 0 kW · Import 0 kW</div>
+      <div class="mt-2 small" style="color:#9db8b2">HelioGrid v1.0 · Havenara Studio</div>
+    </div>
+  </aside>
+  <div class="hg-scrim" id="hgScrim" aria-hidden="true"></div>
+  <header class="hg-topbar">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle" aria-label="Open navigation"><i class="bi bi-list fs-5"></i></button>
+      <h1 class="h6 fw-bold mb-0">UI Elements</h1>
+      <span class="badge text-bg-dark border border-secondary px-2 py-1 d-none d-md-inline-flex align-items-center"><i class="bi bi-lightning-charge-fill me-1" style="color:#fbbf24"></i>Aurora Plant · 1.2 MWp</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 d-none d-sm-inline-flex align-items-center"><span class="pulse-indicator me-1"></span>Grid synchronized</span>
+      <div class="d-none d-xl-flex align-items-center gap-2 px-2 py-1 rounded border bg-light">
+        <i class="bi bi-clock-history text-secondary"></i>
+        <span class="fw-semibold small" id="liveClock">11:42:00 WIB</span>
+        <span class="badge" style="background:#f59e0b;color:#1a1205;font-weight:700">Peak solar hours</span>
+      </div>
+      <button class="btn btn-sm btn-light border hg-theme-btn js-theme-toggle" type="button" aria-label="Toggle color theme" title="Switch to dark mode"><i class="bi bi-moon-stars"></i></button>
+      <div class="dropdown">
+        <button class="btn btn-sm btn-light border hg-theme-btn position-relative" type="button" data-bs-toggle="dropdown" aria-label="Alerts, 3 active">
+          <i class="bi bi-bell"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" style="font-size:.6rem">3</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width:280px">
+          <li><h6 class="dropdown-header">Active alerts</h6></li>
+          <li><a class="dropdown-item" href="panel-detail.html"><i class="bi bi-cloud-sun me-2 text-warning"></i>STR-037 shading (-19.3%)</a></li>
+          <li><a class="dropdown-item" href="solar-arrays.html"><i class="bi bi-droplet-half me-2 text-warning"></i>STR-058 soiling watch</a></li>
+          <li><a class="dropdown-item" href="battery-storage.html"><i class="bi bi-battery-half me-2 text-info"></i>BESS-03 cell delta 42 mV</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="reports.html">View all in Reports</a></li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-reset" data-bs-toggle="dropdown" aria-label="Account menu">
+          <span class="d-flex align-items-center justify-content-center fw-bold rounded" style="width:36px;height:36px;font-size:.8rem;background:#0f766e;color:#fff;border:1px solid #14b8a6">OP</span>
+          <span class="d-none d-sm-block text-start lh-1">
+            <span class="fw-bold small d-block">Plant Operator</span>
+            <small class="text-muted" style="font-size:.7rem">Energy Engineer</small>
+          </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i>Plant settings</a></li>
+          <li><a class="dropdown-item" href="documentation.html"><i class="bi bi-journal-code me-2"></i>Documentation</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Sign out (demo)</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <main class="hg-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2 hg-page-head">
+      <div>
+        <h2 class="h4 fw-bold mb-1">UI Elements & Design System</h2>
+        <p class="text-muted small mb-0">HelioGrid's amber/teal solar identity: tokens, typography, buttons, badges, cards, forms, charts, and icons. Click any swatch or icon to copy its value.</p>
+      </div>
+      <div class="d-flex gap-2"><a href="documentation.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-journal-code me-1"></i>Docs</a><button class="btn btn-solar btn-sm" data-action="sync-scada"><i class="bi bi-arrow-repeat me-1"></i>Sync SCADA</button></div>
+    </div>
+    <div class="power-card mb-4">
+      <h3 class="section-title">Color Tokens</h3>
+      <p class="text-muted small">Defined once in <code>Source_SCSS_Vite/src/scss/_variables.scss</code> and exposed as <code>--hg-*</code> CSS variables. Rebrand by editing the SCSS tokens (Vite build) or the CSS variables (static build).</p>
+      <div class="row g-3"><div class="col-6 col-md-3"><button type="button" class="hg-swatch" data-copy="#F59E0B"><div class="hg-swatch-color" style="background:#F59E0B"></div><div class="hg-swatch-meta"><strong class="d-block">Sunburst Amber</strong><code>#F59E0B</code><small class="d-block text-muted">PV generation, primary actions</small></div></button></div><div class="col-6 col-md-3"><button type="button" class="hg-swatch" data-copy="#FBBF24"><div class="hg-swatch-color" style="background:#FBBF24"></div><div class="hg-swatch-meta"><strong class="d-block">Sun Yellow</strong><code>#FBBF24</code><small class="d-block text-muted">Peak-sun highlights, focus</small></div></button></div><div class="col-6 col-md-3"><button type="button" class="hg-swatch" data-copy="#0F766E"><div class="hg-swatch-color" style="background:#0F766E"></div><div class="hg-swatch-meta"><strong class="d-block">Deep Teal</strong><code>#0F766E</code><small class="d-block text-muted">BESS identity, storage</small></div></button></div><div class="col-6 col-md-3"><button type="button" class="hg-swatch" data-copy="#14B8A6"><div class="hg-swatch-color" style="background:#14B8A6"></div><div class="hg-swatch-meta"><strong class="d-block">Teal Bright</strong><code>#14B8A6</code><small class="d-block text-muted">Charging, healthy states</small></div></button></div><div class="col-6 col-md-3"><button type="button" class="hg-swatch" data-copy="#06B6D4"><div class="hg-swatch-color" style="background:#06B6D4"></div><div class="hg-swatch-meta"><strong class="d-block">Volt Cyan</strong><code>#06B6D4</code><small class="d-block text-muted">Irradiance, grid telemetry</small></div></button></div><div class="col-6 col-md-3"><button type="button" class="hg-swatch" data-copy="#10B981"><div class="hg-swatch-color" style="background:#10B981"></div><div class="hg-swatch-meta"><strong class="d-block">Clean Green</strong><code>#10B981</code><small class="d-block text-muted">OK / synchronized</small></div></button></div><div class="col-6 col-md-3"><button type="button" class="hg-swatch" data-copy="#0B132B"><div class="hg-swatch-color" style="background:#0B132B"></div><div class="hg-swatch-meta"><strong class="d-block">Solar Obsidian</strong><code>#0B132B</code><small class="d-block text-muted">Sidebar base</small></div></button></div><div class="col-6 col-md-3"><button type="button" class="hg-swatch" data-copy="#EF4444"><div class="hg-swatch-color" style="background:#EF4444"></div><div class="hg-swatch-meta"><strong class="d-block">Alarm Red</strong><code>#EF4444</code><small class="d-block text-muted">Faults only</small></div></button></div></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-xl-6">
+        <div class="power-card h-100">
+          <h3 class="section-title">Buttons & Actions</h3>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <button class="btn btn-solar btn-sm"><i class="bi bi-lightning-charge me-1"></i>Sync inverter</button>
+            <button class="btn btn-teal-hg btn-sm"><i class="bi bi-battery-charging me-1"></i>Charge BESS</button>
+            <button class="btn btn-outline-secondary btn-sm">Secondary</button>
+            <button class="btn btn-outline-danger btn-sm"><i class="bi bi-shield-slash me-1"></i>Trip breaker</button>
+            <button class="btn btn-solar" disabled>Disabled</button>
+          </div>
+          <h4 class="h6 fw-bold">Status badges</h4>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="energy-badge ok"><span class="pulse-indicator"></span>Grid synchronized</span>
+            <span class="energy-badge warn"><i class="bi bi-exclamation-circle"></i>MPPT clipping</span>
+            <span class="energy-badge fault"><i class="bi bi-x-circle"></i>Ground fault</span>
+            <span class="energy-badge info"><i class="bi bi-info-circle"></i>Balancing</span>
+            <span class="energy-badge teal"><i class="bi bi-battery-charging"></i>Charging</span>
+            <span class="energy-badge neutral">Standby</span>
+          </div>
+          <h4 class="h6 fw-bold">Progress</h4>
+          <div class="progress mb-2" role="progressbar" aria-label="BESS charge progress example" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:86%;background:linear-gradient(90deg,#0f766e,#14b8a6)">BESS 86%</div></div>
+          <div class="progress" role="progressbar" aria-label="Daily forecast progress example" aria-valuenow="43" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:43%;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#1a1205;font-weight:700">Today 43% of forecast</div></div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-6">
+        <div class="power-card h-100">
+          <h3 class="section-title">KPI Card Pattern</h3>
+          <p class="text-muted small">Icon chip + uppercase label + value with unit + one-line context. Values hydrate from <code>assets/js/data.js</code>.</p>
+          <div class="row g-3">
+            <div class="col-12 col-sm-6"><div class="power-card h-100" style="box-shadow:none"><div class="d-flex gap-3"><div class="kpi-icon amber"><i class="bi bi-sun-fill"></i></div><div><span class="kpi-label">Energy today</span><div class="kpi-value" style="font-size:1.5rem">2,568 <span class="kpi-unit">kWh</span></div><small class="text-muted">Forecast 5,925 kWh</small></div></div></div></div>
+            <div class="col-12 col-sm-6"><div class="power-card h-100" style="box-shadow:none"><div class="d-flex gap-3"><div class="kpi-icon teal"><i class="bi bi-battery-charging"></i></div><div><span class="kpi-label">BESS SoC</span><div class="kpi-value" style="font-size:1.5rem">86 <span class="kpi-unit">%</span></div><small class="text-muted">430 / 500 kWh</small></div></div></div></div>
+          </div>
+          <h4 class="h6 fw-bold mt-3">Demo chart (ApexCharts, local)</h4>
+          <div id="demoChart" class="chart-box-sm" role="img" aria-label="Demo area chart of PV generation versus load"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-xl-6">
+        <div class="power-card h-100">
+          <h3 class="section-title">Typography — Plus Jakarta Sans (bundled)</h3>
+          <div class="hg-type-row"><span class="kpi-label">Display / KPI value · 800</span><div class="kpi-value">942.8 kW</div></div>
+          <div class="hg-type-row"><span class="kpi-label">Heading · 700–800</span><div class="h4 fw-bold mb-0">Microgrid Control Center</div></div>
+          <div class="hg-type-row"><span class="kpi-label">Body · 400–500</span><p class="mb-0">String deviation is measured against the expected output at current irradiance, so cloudy minutes do not raise false shading alerts.</p></div>
+          <div class="hg-type-row"><span class="kpi-label">Small / muted · 400</span><p class="small text-muted mb-0">Demo snapshot 11:42 WIB · SCADA bus 400 V · 50 Hz</p></div>
+          <div class="hg-type-row"><span class="kpi-label">Code</span><code>--hg-amber: #f59e0b; --hg-teal: #0f766e;</code></div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-6">
+        <div class="power-card h-100">
+          <h3 class="section-title">Forms & Controls</h3>
+          <div class="row g-3">
+            <div class="col-12 col-sm-6"><label class="form-label small fw-semibold" for="uiSearchDemo">Search</label><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" id="uiSearchDemo" placeholder="STR-037…"></div></div>
+            <div class="col-12 col-sm-6"><label class="form-label small fw-semibold" for="uiSelectDemo">Block filter</label><select class="form-select" id="uiSelectDemo"><option>All blocks</option><option>Block A</option><option>Block B</option></select></div>
+            <div class="col-12"><div class="hg-switch-row"><div><strong class="small">Solar surplus charging</strong><div class="text-muted small">BESS absorbs PV above factory load.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked aria-label="Solar surplus charging demo"></div></div></div>
+            <div class="col-12"><label class="form-label small fw-semibold" for="uiRangeDemo">BESS reserve floor</label><input type="range" class="form-range" id="uiRangeDemo" min="10" max="50" value="20"><small class="text-muted">Range inputs inherit the amber accent in both themes.</small></div>
+          </div>
+          <h4 class="h6 fw-bold mt-3">Alerts</h4>
+          <div class="alert alert-warning py-2 small" role="alert"><i class="bi bi-exclamation-triangle-fill me-1"></i><strong>Warning:</strong> string deviation beyond -10% for 30 minutes.</div>
+          <div class="alert alert-info py-2 small mb-0" role="alert"><i class="bi bi-info-circle-fill me-1"></i><strong>Info:</strong> BMS balancing runs automatically; no operator action needed.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="power-card">
+      <div class="d-flex flex-wrap justify-content-between gap-2"><div><h3 class="section-title">Icons — Bootstrap Icons (bundled)</h3><p class="text-muted small mb-0">Search and click to copy the class name. The full Bootstrap Icons set ships locally; this grid shows the energy subset used across HelioGrid.</p></div><div class="input-group align-self-start" style="max-width:240px"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" id="iconSearch" placeholder="Search icons…" aria-label="Search icons"></div></div>
+      <div class="hg-icon-grid mt-3"><button type="button" class="hg-icon-tile" data-copy="bi bi-sun-fill"><i class="bi bi-sun-fill"></i><code>bi bi-sun-fill</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-battery-charging"><i class="bi bi-battery-charging"></i><code>bi bi-battery-charging</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-lightning-charge-fill"><i class="bi bi-lightning-charge-fill"></i><code>bi bi-lightning-charge-fill</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-grid-3x3-gap"><i class="bi bi-grid-3x3-gap"></i><code>bi bi-grid-3x3-gap</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-graph-up"><i class="bi bi-graph-up"></i><code>bi bi-graph-up</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-speedometer2"><i class="bi bi-speedometer2"></i><code>bi bi-speedometer2</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-bar-chart-line"><i class="bi bi-bar-chart-line"></i><code>bi bi-bar-chart-line</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-currency-dollar"><i class="bi bi-currency-dollar"></i><code>bi bi-currency-dollar</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-gear"><i class="bi bi-gear"></i><code>bi bi-gear</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-bell"><i class="bi bi-bell"></i><code>bi bi-bell</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-cloud-sun"><i class="bi bi-cloud-sun"></i><code>bi bi-cloud-sun</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-droplet-half"><i class="bi bi-droplet-half"></i><code>bi bi-droplet-half</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-thermometer-half"><i class="bi bi-thermometer-half"></i><code>bi bi-thermometer-half</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-snow"><i class="bi bi-snow"></i><code>bi bi-snow</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-tree"><i class="bi bi-tree"></i><code>bi bi-tree</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-shield-check"><i class="bi bi-shield-check"></i><code>bi bi-shield-check</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-activity"><i class="bi bi-activity"></i><code>bi bi-activity</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-diagram-3"><i class="bi bi-diagram-3"></i><code>bi bi-diagram-3</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-building-gear"><i class="bi bi-building-gear"></i><code>bi bi-building-gear</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-boxes"><i class="bi bi-boxes"></i><code>bi bi-boxes</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-arrow-repeat"><i class="bi bi-arrow-repeat"></i><code>bi bi-arrow-repeat</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-download"><i class="bi bi-download"></i><code>bi bi-download</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-printer"><i class="bi bi-printer"></i><code>bi bi-printer</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-search"><i class="bi bi-search"></i><code>bi bi-search</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-moon-stars"><i class="bi bi-moon-stars"></i><code>bi bi-moon-stars</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-check-circle"><i class="bi bi-check-circle"></i><code>bi bi-check-circle</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-exclamation-triangle"><i class="bi bi-exclamation-triangle"></i><code>bi bi-exclamation-triangle</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-info-circle"><i class="bi bi-info-circle"></i><code>bi bi-info-circle</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-heart-pulse"><i class="bi bi-heart-pulse"></i><code>bi bi-heart-pulse</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-bullseye"><i class="bi bi-bullseye"></i><code>bi bi-bullseye</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-piggy-bank"><i class="bi bi-piggy-bank"></i><code>bi bi-piggy-bank</code></button><button type="button" class="hg-icon-tile" data-copy="bi bi-house-check"><i class="bi bi-house-check"></i><code>bi bi-house-check</code></button></div>
+    </div>
+
+  </main>
+  <footer class="hg-footer">
+    <div class="d-flex flex-wrap gap-2 justify-content-between border-top pt-3">
+      <span>HelioGrid v1.0 · Solar Farm & Microgrid SCADA template by Havenara Studio</span>
+      <span>Demo data is fictional. <a href="documentation.html">Documentation</a> · <a href="ui-elements.html">Design system</a></span>
+    </div>
+  </footer>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/apexcharts.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
