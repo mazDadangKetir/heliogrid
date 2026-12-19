@@ -1,0 +1,66 @@
+// HelioGrid design tokens — edit this file to rebrand the template.
+// Solar identity: Sunburst Amber + deep Teal on Solar Obsidian navy.
+// The compiled CSS exposes the same values as CSS custom properties
+// (--hg-*), so the static HTML build can also be rebranded at runtime.
+
+$solar-amber: #f59e0b; // primary brand / PV generation
+$sun-yellow: #fbbf24; // highlights, peak-sun accents
+$solar-deep: #d97706; // amber pressed / text on light
+$teal-deep: #0f766e; // BESS / storage identity
+$teal-bright: #14b8a6; // charging, healthy states
+$volt-cyan: #06b6d4; // irradiance, grid telemetry
+$clean-green: #10b981; // OK / synchronized
+$alarm-red: #ef4444; // faults
+$solar-obsidian: #0b132b; // sidebar base
+$obsidian-teal: #071a1f; // sidebar gradient start
+$surface-navy: #1c2541; // raised dark surface
+
+$bg-light: #f6f8f7;
+$card-light: #ffffff;
+$card-soft-light: #eef3f1;
+$text-light: #1c2b2a;
+$muted-light: #5f7370;
+$border-light: #dde7e3;
+
+$bg-dark: #07141a;
+$card-dark: #0d2129;
+$card-soft-dark: #122b35;
+$text-dark: #e8f2ef;
+$muted-dark: #9db8b2;
+$border-dark: #1e3a42;
+
+$sidebar-width: 264px;
+$topbar-height: 66px;
+$radius-card: 14px;
+$radius-control: 9px;
+
+$font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+:root {
+  --hg-amber: #{$solar-amber};
+  --hg-yellow: #{$sun-yellow};
+  --hg-amber-deep: #{$solar-deep};
+  --hg-teal: #{$teal-deep};
+  --hg-teal-bright: #{$teal-bright};
+  --hg-cyan: #{$volt-cyan};
+  --hg-green: #{$clean-green};
+  --hg-red: #{$alarm-red};
+  --hg-obsidian: #{$solar-obsidian};
+  --hg-obsidian-teal: #{$obsidian-teal};
+  --hg-surface: #{$surface-navy};
+  --hg-bg: #{$bg-light};
+  --hg-card: #{$card-light};
+  --hg-card-soft: #{$card-soft-light};
+  --hg-text: #{$text-light};
+  --hg-muted: #{$muted-light};
+  --hg-border: #{$border-light};
+  --hg-sidebar-w: #{$sidebar-width};
+  --hg-topbar-h: #{$topbar-height};
+  --hg-radius: #{$radius-card};
+  --bs-body-bg: #{$bg-light};
+  --bs-body-color: #{$text-light};
+  --bs-border-color: #{$border-light};
+  --bs-primary: #{$solar-amber};
+  --bs-link-color: #{$solar-deep};
+  --bs-link-hover-color: #{$solar-amber};
+}

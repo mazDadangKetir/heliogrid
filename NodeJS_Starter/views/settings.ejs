@@ -1,0 +1,77 @@
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/sidebar') %>
+  <%- include('partials/topbar') %>
+  <main class="hg-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2 hg-page-head">
+      <div>
+        <h2 class="h4 fw-bold mb-1">Plant Settings</h2>
+        <p class="text-muted small mb-0">Profile, alert thresholds, tariff basis, notifications, and appearance. Saving stores demo values in this browser (localStorage) — wire the form to your backend for production.</p>
+      </div>
+      <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="settingsReset">Reset demo</button><button class="btn btn-solar btn-sm" type="submit" form="settingsForm"><i class="bi bi-check2 me-1"></i>Save settings</button></div>
+    </div>
+    <form id="settingsForm">
+      <div class="row g-3">
+        <div class="col-12 col-xl-6">
+          <div class="power-card mb-3">
+            <h3 class="section-title">Plant Profile</h3>
+            <div class="row g-3 mt-1">
+              <div class="col-12"><label class="form-label small fw-semibold" for="setPlantName">Plant name</label><input class="form-control" id="setPlantName" name="plantName" value="Aurora Industrial Solar Plant"></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setCapacity">DC capacity (kWp)</label><input class="form-control" id="setCapacity" name="capacityKwp" type="number" value="1200"></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setBess">BESS capacity (kWh)</label><input class="form-control" id="setBess" name="bessKwh" type="number" value="500"></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setTimezone">Plant timezone</label><select class="form-select" id="setTimezone" name="timezone"><option selected>WIB (UTC+7)</option><option>WITA (UTC+8)</option><option>WIT (UTC+9)</option><option>UTC</option></select></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setCommissioned">Commissioned</label><input class="form-control" id="setCommissioned" name="commissioned" value="March 2024"></div>
+            </div>
+          </div>
+          <div class="power-card">
+            <h3 class="section-title">Tariff Basis</h3>
+            <p class="text-muted small">Used by Energy Billing and the ROI calculator defaults.</p>
+            <div class="row g-3">
+              <div class="col-6"><label class="form-label small fw-semibold" for="setTariff">Energy tariff (Rp/kWh)</label><input class="form-control" id="setTariff" name="tariffIdr" type="number" value="1445"></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setExportCredit">Export credit (% tariff)</label><input class="form-control" id="setExportCredit" name="exportCreditPct" type="number" value="65"></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setDemand">Contract demand (kVA)</label><input class="form-control" id="setDemand" name="contractKva" type="number" value="1730"></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setFx">FX for USD display (Rp/$)</label><input class="form-control" id="setFx" name="fxIdr" type="number" value="16000"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-xl-6">
+          <div class="power-card mb-3">
+            <h3 class="section-title">Alert Thresholds</h3>
+            <div class="row g-3 mt-1">
+              <div class="col-6"><label class="form-label small fw-semibold" for="setStringDev">String deviation alert (%)</label><input class="form-control" id="setStringDev" name="stringDeviationPct" type="number" value="10"><small class="text-muted">STR-037 at -19.3% alerts now.</small></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setSoiling">Soiling cleaning threshold (%)</label><input class="form-control" id="setSoiling" name="soilingPct" type="number" value="5"></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setCellDelta">Cell delta balancing (mV)</label><input class="form-control" id="setCellDelta" name="cellDeltaMv" type="number" value="30"><small class="text-muted">BESS-03 at 42 mV is balancing.</small></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setSocReserve">BESS reserve floor (% SoC)</label><input class="form-control" id="setSocReserve" name="socReservePct" type="number" value="20"></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setInvTemp">Inverter temp warning (°C)</label><input class="form-control" id="setInvTemp" name="inverterTempC" type="number" value="65"></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setConnector">Connector temp warning (°C)</label><input class="form-control" id="setConnector" name="connectorTempC" type="number" value="70"><small class="text-muted">STR-091 at 71°C is flagged.</small></div>
+            </div>
+          </div>
+          <div class="power-card mb-3">
+            <h3 class="section-title">Notifications</h3>
+            <div class="hg-switch-row"><div><strong class="small">String shading / soiling alerts</strong><div class="text-muted small">Deviation beyond threshold for 30 minutes.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="ntfStrings" name="ntfStrings" checked aria-label="String alerts"></div></div>
+            <div class="hg-switch-row"><div><strong class="small">BESS balancing & thermal alerts</strong><div class="text-muted small">Cell delta, HVAC, and reserve-floor events.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="ntfBess" name="ntfBess" checked aria-label="BESS alerts"></div></div>
+            <div class="hg-switch-row"><div><strong class="small">Daily production digest</strong><div class="text-muted small">One summary at 19:00 plant time.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="ntfDigest" name="ntfDigest" aria-label="Daily digest"></div></div>
+            <div class="hg-switch-row"><div><strong class="small">Monthly billing report</strong><div class="text-muted small">CSV pack on the 1st of each month.</div></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="ntfBilling" name="ntfBilling" checked aria-label="Billing report"></div></div>
+          </div>
+          <div class="power-card">
+            <h3 class="section-title">Appearance</h3>
+            <p class="text-muted small">Applies immediately and persists in this browser. System follows your operating system.</p>
+            <div class="btn-group" role="group" aria-label="Theme preference">
+              <input type="radio" class="btn-check" name="themePref" id="themeSystem" value="system" autocomplete="off"><label class="btn btn-outline-secondary btn-sm" for="themeSystem">System</label>
+              <input type="radio" class="btn-check" name="themePref" id="themeLight" value="light" autocomplete="off"><label class="btn btn-outline-secondary btn-sm" for="themeLight"><i class="bi bi-sun me-1"></i>Light</label>
+              <input type="radio" class="btn-check" name="themePref" id="themeDark" value="dark" autocomplete="off"><label class="btn btn-outline-secondary btn-sm" for="themeDark"><i class="bi bi-moon-stars me-1"></i>Dark</label>
+            </div>
+            <div class="row g-3 mt-2">
+              <div class="col-6"><label class="form-label small fw-semibold" for="setRefresh">Telemetry refresh</label><select class="form-select" id="setRefresh" name="refreshSec"><option value="5" selected>5 seconds</option><option value="15">15 seconds</option><option value="60">1 minute</option></select></div>
+              <div class="col-6"><label class="form-label small fw-semibold" for="setRetention">Data retention</label><select class="form-select" id="setRetention" name="retention"><option selected>25 months (warranty)</option><option>13 months</option><option>5 years</option></select></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    </main>
+  <%- include('partials/footer') %>
+  <%- include('partials/scripts') %>
+</body>
+</html>

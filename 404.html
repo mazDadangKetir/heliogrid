@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found | HelioGrid</title>
+  <meta name="description" content="HelioGrid 404 page — the requested SCADA view does not exist.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('heliogrid-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23071a1f'/%3E%3Ccircle cx='50' cy='50' r='17' fill='%23f59e0b'/%3E%3Cg stroke='%23fbbf24' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M50 12v10M50 78v10M12 50h10M78 50h10M23 23l7 7M70 70l7 7M77 23l-7 7M30 70l-7 7'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <main class="hg-404-wrap">
+    <div style="max-width:560px">
+      <div class="hg-404-code" aria-hidden="true">404</div>
+      <h1 class="h4 fw-bold">This feeder is offline</h1>
+      <p class="text-muted">The page you requested does not exist in this HelioGrid demo. The plant itself is fine — 942.8 kW and climbing.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+        <a href="index.html" class="btn btn-solar"><i class="bi bi-speedometer2 me-1"></i>Control Center</a>
+        <a href="solar-arrays.html" class="btn btn-outline-secondary">PV Arrays</a>
+        <a href="documentation.html" class="btn btn-outline-secondary">Documentation</a>
+        <button class="btn btn-light border hg-theme-btn js-theme-toggle" type="button" aria-label="Toggle color theme"><i class="bi bi-moon-stars"></i></button>
+      </div>
+      <p class="small text-muted mt-4 mb-0">HelioGrid v1.0 · Havenara Studio</p>
+    </div>
+  </main>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

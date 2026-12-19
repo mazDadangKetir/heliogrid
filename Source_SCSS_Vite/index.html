@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control Center | HelioGrid</title>
+  <meta name="description" content="HelioGrid Control Center: live solar power flow diagram, generation vs irradiance chart, BESS SoC gauge, inverter status, and SCADA alerts.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('heliogrid-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) { document.documentElement.setAttribute('data-bs-theme', 'light'); }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23071a1f'/%3E%3Ccircle cx='50' cy='50' r='17' fill='%23f59e0b'/%3E%3Cg stroke='%23fbbf24' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M50 12v10M50 78v10M12 50h10M78 50h10M23 23l7 7M70 70l7 7M77 23l-7 7M30 70l-7 7'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/fonts.css">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/apexcharts.css">
+  <link rel="stylesheet" href="/src/scss/app.scss">
+</head>
+<body>
+  <aside class="hg-sidebar" id="helioSidebar" aria-label="Main navigation">
+    <div class="brand-box">
+      <div class="brand-icon" aria-hidden="true"><i class="bi bi-sun-fill"></i></div>
+      <div class="d-flex flex-column lh-1">
+        <span class="fs-5 fw-bold text-white">HELIO<span style="color:#fbbf24">GRID</span></span>
+        <small style="font-size:.65rem;color:#9db8b2">Solar & Microgrid SCADA</small>
+      </div>
+    </div>
+    <div class="hg-nav-label">Power Operations</div>
+    <nav class="nav flex-column">
+      <a class="nav-link active" href="index.html" aria-current="page"><i class="bi bi-speedometer2"></i><span>Control Center</span></a>
+      <a class="nav-link" href="solar-arrays.html"><i class="bi bi-grid-3x3-gap"></i><span>PV Arrays & Strings</span><span class="nav-badge">3</span></a>
+      <a class="nav-link" href="panel-detail.html"><i class="bi bi-graph-up"></i><span>Panel Detail</span></a>
+    </nav>
+    <div class="hg-nav-label">Energy & Finance</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="battery-storage.html"><i class="bi bi-battery-charging"></i><span>BESS Storage</span></a>
+      <a class="nav-link" href="energy-billing.html"><i class="bi bi-currency-dollar"></i><span>Energy Billing</span></a>
+      <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+    </nav>
+    <div class="hg-nav-label">System</div>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+      <a class="nav-link" href="ui-elements.html"><i class="bi bi-palette"></i><span>UI Elements</span></a>
+      <a class="nav-link" href="documentation.html"><i class="bi bi-journal-code"></i><span>Documentation</span></a>
+    </nav>
+    <div class="hg-sidebar-foot">
+      <div class="d-flex align-items-center gap-2 mb-1"><span class="pulse-indicator"></span><strong class="text-white">Grid synchronized</strong></div>
+      <div>BESS <span data-kpi="soc">86</span>% · 430 kWh stored<br>Export 0 kW · Import 0 kW</div>
+      <div class="mt-2 small" style="color:#9db8b2">HelioGrid v1.0 · Havenara Studio</div>
+    </div>
+  </aside>
+  <div class="hg-scrim" id="hgScrim" aria-hidden="true"></div>
+  <header class="hg-topbar">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm btn-light border d-lg-none" id="sidebarToggle" aria-label="Open navigation"><i class="bi bi-list fs-5"></i></button>
+      <h1 class="h6 fw-bold mb-0">Control Center</h1>
+      <span class="badge text-bg-dark border border-secondary px-2 py-1 d-none d-md-inline-flex align-items-center"><i class="bi bi-lightning-charge-fill me-1" style="color:#fbbf24"></i>Aurora Plant · 1.2 MWp</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 d-none d-sm-inline-flex align-items-center"><span class="pulse-indicator me-1"></span>Grid synchronized</span>
+      <div class="d-none d-xl-flex align-items-center gap-2 px-2 py-1 rounded border bg-light">
+        <i class="bi bi-clock-history text-secondary"></i>
+        <span class="fw-semibold small" id="liveClock">11:42:00 WIB</span>
+        <span class="badge" style="background:#f59e0b;color:#1a1205;font-weight:700">Peak solar hours</span>
+      </div>
+      <button class="btn btn-sm btn-light border hg-theme-btn js-theme-toggle" type="button" aria-label="Toggle color theme" title="Switch to dark mode"><i class="bi bi-moon-stars"></i></button>
+      <div class="dropdown">
+        <button class="btn btn-sm btn-light border hg-theme-btn position-relative" type="button" data-bs-toggle="dropdown" aria-label="Alerts, 3 active">
+          <i class="bi bi-bell"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" style="font-size:.6rem">3</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow" style="min-width:280px">
+          <li><h6 class="dropdown-header">Active alerts</h6></li>
+          <li><a class="dropdown-item" href="panel-detail.html"><i class="bi bi-cloud-sun me-2 text-warning"></i>STR-037 shading (-19.3%)</a></li>
+          <li><a class="dropdown-item" href="solar-arrays.html"><i class="bi bi-droplet-half me-2 text-warning"></i>STR-058 soiling watch</a></li>
+          <li><a class="dropdown-item" href="battery-storage.html"><i class="bi bi-battery-half me-2 text-info"></i>BESS-03 cell delta 42 mV</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="reports.html">View all in Reports</a></li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-reset" data-bs-toggle="dropdown" aria-label="Account menu">
+          <span class="d-flex align-items-center justify-content-center fw-bold rounded" style="width:36px;height:36px;font-size:.8rem;background:#0f766e;color:#fff;border:1px solid #14b8a6">OP</span>
+          <span class="d-none d-sm-block text-start lh-1">
+            <span class="fw-bold small d-block">Plant Operator</span>
+            <small class="text-muted" style="font-size:.7rem">Energy Engineer</small>
+          </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+          <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i>Plant settings</a></li>
+          <li><a class="dropdown-item" href="documentation.html"><i class="bi bi-journal-code me-2"></i>Documentation</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Sign out (demo)</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <main class="hg-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2 hg-page-head">
+      <div>
+        <h2 class="h4 fw-bold mb-1">Microgrid Control Center</h2>
+        <p class="text-muted small mb-0">Live power flow, generation telemetry, and storage state for the Aurora 1.2 MWp plant. Demo snapshot 11:42 WIB, clear sky.</p>
+      </div>
+      <div class="d-flex gap-2"><a href="reports.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-bar-chart-line me-1"></i>Reports</a><button class="btn btn-solar btn-sm" data-action="sync-scada"><i class="bi bi-arrow-repeat me-1"></i>Sync SCADA</button></div>
+    </div>
+    <div class="row g-3 mb-4">
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon amber"><i class="bi bi-sun-fill"></i></div><div class="min-w-0"><span class="kpi-label">Energy today (so far)</span><div class="kpi-value"><span data-live="energyToday" data-kpi="energyToday">2,568.4</span> <span class="kpi-unit">kWh</span></div><small class="text-muted">Forecast <strong data-kpi="forecastToday">5,925</strong> kWh · Yesterday 5,412 kWh</small></div></div></div></div>
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon cyan"><i class="bi bi-lightning-charge-fill"></i></div><div class="min-w-0"><span class="kpi-label">Realtime output (AC)</span><div class="kpi-value"><span data-live="pvAc" data-kpi="pvAc">942.8</span> <span class="kpi-unit">kW</span></div><small class="text-muted">Irradiance <strong><span data-live="irradiance" data-kpi="irradiance">982</span> W/m²</strong> · DC <span data-live="pvDc">955.1</span> kW</small></div></div></div></div>
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon green"><i class="bi bi-speedometer2"></i></div><div class="min-w-0"><span class="kpi-label">Performance ratio</span><div class="kpi-value"><span data-kpi="prYesterday">83.4</span> <span class="kpi-unit">%</span></div><small class="text-muted">Yesterday full-day PR · IEC 61724 target ≥ 80%</small></div></div></div></div>
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon teal"><i class="bi bi-tree"></i></div><div class="min-w-0"><span class="kpi-label">CO₂ avoided today</span><div class="kpi-value"><span data-kpi="co2Today">2.05</span> <span class="kpi-unit">t</span></div><small class="text-muted">Lifetime <strong data-kpi="co2Lifetime">1,284</strong> t · 0.80 kg/kWh factor</small></div></div></div></div>
+    </div>
+
+    <div class="flow-diagram-wrapper mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h3 class="h5 fw-bold text-white mb-0"><i class="bi bi-diagram-3 me-2" style="color:#fbbf24"></i>Live Power Flow</h3>
+          <small style="color:#9db8b2">PV → inverter → BESS / factory load / grid. Values update every 5 seconds (demo drift).</small>
+        </div>
+        <span class="badge bg-dark border border-secondary" style="color:#7dd3fc"><i class="bi bi-activity me-1"></i>SCADA bus 400 V · 50 Hz</span>
+      </div>
+      <svg class="flow-svg mb-3" viewBox="0 0 920 156" role="img" aria-label="Power flow diagram from PV arrays through the hybrid inverter to battery storage, factory load, and grid">
+        <defs>
+          <linearGradient id="flowAmber" x1="0" x2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+        </defs>
+        <path class="flow-line flow-line-anim" d="M128 78 H362" stroke="url(#flowAmber)"/>
+        <path class="flow-line flow-line-anim" d="M438 66 C520 52 580 40 664 34" stroke="#14b8a6"/>
+        <path class="flow-line flow-line-anim" d="M438 80 H664" stroke="#fbbf24"/>
+        <path class="flow-line" d="M438 92 C520 104 580 116 666 122" stroke="#475569" stroke-dasharray="3 6"/>
+        <circle cx="90" cy="78" r="36" fill="rgba(245,158,11,.16)" stroke="#f59e0b" stroke-width="2"/>
+        <text x="90" y="74" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="800">PV</text>
+        <text x="90" y="91" text-anchor="middle" fill="#e8f2ef" font-size="11">1.2 MWp</text>
+        <circle cx="400" cy="78" r="36" fill="rgba(6,182,212,.14)" stroke="#06b6d4" stroke-width="2"/>
+        <text x="400" y="74" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="800">INV</text>
+        <text x="400" y="91" text-anchor="middle" fill="#e8f2ef" font-size="11">98.7%</text>
+        <circle cx="692" cy="34" r="25" fill="rgba(20,184,166,.16)" stroke="#14b8a6" stroke-width="2"/>
+        <text x="692" y="38" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="800">BESS</text>
+        <circle cx="692" cy="80" r="25" fill="rgba(251,191,36,.14)" stroke="#fbbf24" stroke-width="2"/>
+        <text x="692" y="84" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="800">LOAD</text>
+        <circle cx="692" cy="124" r="21" fill="rgba(100,116,139,.18)" stroke="#64748b" stroke-width="2"/>
+        <text x="692" y="128" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="700">GRID</text>
+        <text x="245" y="66" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">955.1 kW DC</text>
+        <text x="552" y="30" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="700">+180 kW</text>
+        <text x="552" y="70" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">762.8 kW</text>
+        <text x="552" y="140" text-anchor="middle" fill="#94a3b8" font-size="12">0 kW export</text>
+        <text x="732" y="38" fill="#5eead4" font-size="12" font-weight="700">86% SoC</text>
+        <text x="732" y="84" fill="#fcd34d" font-size="12" font-weight="700">Factory</text>
+        <text x="732" y="128" fill="#94a3b8" font-size="12">Balanced</text>
+      </svg>
+      <div class="row g-3 text-center">
+        <div class="col-12 col-md-6 col-xl-3"><div class="flow-node"><div class="flow-node-icon" style="background:rgba(245,158,11,.18);color:#fbbf24"><i class="bi bi-sun"></i></div><h4 class="h6 fw-bold text-white mb-1">PV Arrays (DC)</h4><div class="fs-5 fw-bold" style="color:#fbbf24" data-flow="pv">955.1 kW DC</div><small style="color:#9db8b2">120 strings · 48 MPPT active</small></div></div>
+        <div class="col-12 col-md-6 col-xl-3"><div class="flow-node"><div class="flow-node-icon" style="background:rgba(6,182,212,.16);color:#67e8f9"><i class="bi bi-boxes"></i></div><h4 class="h6 fw-bold text-white mb-1">Hybrid Inverters (AC)</h4><div class="fs-5 fw-bold" style="color:#67e8f9" data-flow="inverter">942.8 kW AC</div><small style="color:#9db8b2">4 × 250 kW · 98.7% efficiency</small></div></div>
+        <div class="col-12 col-md-6 col-xl-3"><div class="flow-node"><div class="flow-node-icon" style="background:rgba(20,184,166,.16);color:#5eead4"><i class="bi bi-battery-charging"></i></div><h4 class="h6 fw-bold text-white mb-1">BESS LiFePO₄</h4><div class="fs-5 fw-bold" style="color:#5eead4" data-flow="bess">+180 kW charging</div><small style="color:#9db8b2">SoC 86% · 430 / 500 kWh</small></div></div>
+        <div class="col-12 col-md-6 col-xl-3"><div class="flow-node"><div class="flow-node-icon" style="background:rgba(251,191,36,.14);color:#fcd34d"><i class="bi bi-building-gear"></i></div><h4 class="h6 fw-bold text-white mb-1">Factory Load & Grid</h4><div class="fs-5 fw-bold text-white" data-flow="load">762.8 kW load</div><small style="color:#9db8b2">Export 0 kW · Import 0 kW</small></div></div>
+      </div>
+      <p class="small mb-0 mt-3" style="color:#9db8b2"><i class="bi bi-check-circle me-1"></i>Power balance checks out: 762.8 kW load + 180.0 kW BESS charging = 942.8 kW inverter output. Self-consumption today 94.2%.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-xl-8">
+        <div class="power-card h-100">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <div><h3 class="section-title">Generation vs Irradiance</h3><p class="text-muted small mb-0">Actual output to 11:42 with clear-sky forecast. Dashed grey is forecast power.</p></div>
+            <span class="energy-badge warn"><i class="bi bi-sun"></i>Clear sky</span>
+          </div>
+          <div id="genChart" class="chart-box" role="img" aria-label="Chart of solar generation and irradiance through the day"></div>
+          <div class="row g-2 text-center border-top pt-3">
+            <div class="col-6 col-md-3"><div class="mini-stat"><span class="kpi-label">Irradiance</span><strong><span data-live="irradiance">982</span> W/m²</strong></div></div>
+            <div class="col-6 col-md-3"><div class="mini-stat"><span class="kpi-label">Ambient</span><strong><span data-kpi="ambient">33.1</span>°C</strong></div></div>
+            <div class="col-6 col-md-3"><div class="mini-stat"><span class="kpi-label">Module temp</span><strong><span data-kpi="moduleTemp">48.6</span>°C</strong></div></div>
+            <div class="col-6 col-md-3"><div class="mini-stat"><span class="kpi-label">Wind</span><strong>2.4 m/s</strong></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-4">
+        <div class="power-card h-100">
+          <h3 class="section-title">BESS Storage State</h3>
+          <div id="socGauge" role="img" aria-label="Battery state of charge gauge at 86 percent"></div>
+          <div class="row g-2 text-center border-top pt-3">
+            <div class="col-6"><small class="text-muted d-block">State of Health</small><strong class="text-success"><span data-kpi="soh">98.2</span>%</strong></div>
+            <div class="col-6"><small class="text-muted d-block">Cell temperature</small><strong><span data-kpi="cellTemp">27.4</span>°C</strong></div>
+            <div class="col-6"><small class="text-muted d-block">Stored energy</small><strong>430 / 500 kWh</strong></div>
+            <div class="col-6"><small class="text-muted d-block">Full by</small><strong>~14:30 (forecast)</strong></div>
+          </div>
+          <a href="battery-storage.html" class="btn btn-teal-hg btn-sm w-100 mt-3">Open BESS detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-xl-4">
+        <div class="power-card h-100">
+          <h3 class="section-title">Where today's energy went</h3>
+          <p class="text-muted small">2,568.4 kWh generated so far: direct factory use, battery charging, and grid export.</p>
+          <div id="mixDonut" class="chart-box-sm" role="img" aria-label="Donut chart of today's energy mix"></div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-8">
+        <div class="power-card h-100">
+          <div class="d-flex flex-wrap justify-content-between gap-2"><h3 class="section-title">Inverters</h3><span class="energy-badge ok"><span class="pulse-indicator"></span>4 / 4 online</span></div>
+          <div class="table-responsive">
+            <table class="table hg-table table-hover align-middle mb-0">
+              <thead><tr><th>Unit</th><th>DC in</th><th>AC out</th><th>Efficiency</th><th>Core temp</th><th>MPPT</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>INV-01</strong></td><td>241.3 kW</td><td><strong>238.4 kW</strong></td><td>98.8%</td><td>41.2°C</td><td>12 / 12</td><td><span class="energy-badge ok">Optimal</span></td></tr>
+                <tr><td><strong>INV-02</strong></td><td>239.5 kW</td><td><strong>236.1 kW</strong></td><td>98.6%</td><td>42.0°C</td><td>12 / 12</td><td><span class="energy-badge ok">Optimal</span></td></tr>
+                <tr><td><strong>INV-03</strong></td><td>237.8 kW</td><td><strong>234.9 kW</strong></td><td>98.8%</td><td>41.6°C</td><td>12 / 12</td><td><span class="energy-badge ok">Optimal</span></td></tr>
+                <tr><td><strong>INV-04</strong></td><td>236.5 kW</td><td><strong>233.4 kW</strong></td><td>98.7%</td><td>43.1°C</td><td>12 / 12</td><td><span class="energy-badge ok">Optimal</span></td></tr>
+              </tbody>
+              <tfoot><tr><th>Total</th><th>955.1 kW</th><th>942.8 kW</th><th>98.7%</th><th>—</th><th>48 / 48</th><th><span class="energy-badge ok">Balanced</span></th></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="power-card">
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <div><h3 class="section-title">Active Alerts</h3><p class="text-muted small mb-0">Three items need attention. Nothing is offline; plant availability is 99.2%.</p></div>
+        <a href="reports.html" class="btn btn-outline-secondary btn-sm align-self-start">Alert history</a>
+      </div>
+      <div class="alert-row"><div class="alert-ico" style="background:rgba(245,158,11,.16);color:#b45309"><i class="bi bi-cloud-sun"></i></div><div class="flex-grow-1"><div class="d-flex flex-wrap gap-2 align-items-center"><strong>A-1042 · Partial shading on STR-037 (Block B)</strong><span class="energy-badge warn">Warning</span><small class="text-muted">11:18</small></div><p class="small text-muted mb-1">Output 6.42 kW vs 7.96 kW expected (-19.3%). Bypass diodes active on modules P07–P09. Likely shadow from the new vent stack.</p><a href="panel-detail.html" class="small fw-semibold">Open panel detail <i class="bi bi-arrow-right"></i></a></div></div>
+      <div class="alert-row"><div class="alert-ico" style="background:rgba(245,158,11,.16);color:#b45309"><i class="bi bi-droplet-half"></i></div><div class="flex-grow-1"><div class="d-flex flex-wrap gap-2 align-items-center"><strong>A-1043 · Soiling loss rising on STR-058 (Block C)</strong><span class="energy-badge warn">Warning</span><small class="text-muted">10:47</small></div><p class="small text-muted mb-1">Deviation -11.8% against Block C median. Soiling sensor reads 3.1% (cleaning threshold 5%). Schedule inspection this week.</p><a href="solar-arrays.html" class="small fw-semibold">View strings <i class="bi bi-arrow-right"></i></a></div></div>
+      <div class="alert-row"><div class="alert-ico" style="background:rgba(6,182,212,.14);color:#0e7490"><i class="bi bi-battery-half"></i></div><div class="flex-grow-1"><div class="d-flex flex-wrap gap-2 align-items-center"><strong>A-1044 · Cell voltage delta 42 mV on BESS-03</strong><span class="energy-badge info">Info</span><small class="text-muted">09:32</small></div><p class="small text-muted mb-1">Above the 30 mV balancing threshold. BMS balancing is active; the rack stays in service at full charge rate.</p><a href="battery-storage.html" class="small fw-semibold">Open BESS <i class="bi bi-arrow-right"></i></a></div></div>
+    </div>
+
+  </main>
+  <footer class="hg-footer">
+    <div class="d-flex flex-wrap gap-2 justify-content-between border-top pt-3">
+      <span>HelioGrid v1.0 · Solar Farm & Microgrid SCADA template by Havenara Studio</span>
+      <span>Demo data is fictional. <a href="documentation.html">Documentation</a> · <a href="ui-elements.html">Design system</a></span>
+    </div>
+  </footer>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="vendor/apexcharts.min.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

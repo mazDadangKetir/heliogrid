@@ -1,0 +1,66 @@
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/sidebar') %>
+  <%- include('partials/topbar') %>
+  <main class="hg-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2 hg-page-head">
+      <div>
+        <h2 class="h4 fw-bold mb-1">Panel Detail — STR-037</h2>
+        <p class="text-muted small mb-0">String-level diagnosis for the shaded string in Block B (INV-02 · MPPT-15), compared against healthy reference STR-012. IV curve rendered as local SVG.</p>
+      </div>
+      <div class="d-flex gap-2"><a href="solar-arrays.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>All strings</a><button class="btn btn-solar btn-sm" id="runIvBtn"><i class="bi bi-graph-up me-1"></i>Run IV trace</button></div>
+    </div>
+    <div class="row g-3 mb-4">
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon amber"><i class="bi bi-graph-down-arrow"></i></div><div class="min-w-0"><span class="kpi-label">STR-037 Pmax</span><div class="kpi-value">6.42 <span class="kpi-unit">kW</span></div><small class="text-muted">Reference 7.96 kW · <strong class="text-danger">-19.3%</strong></small></div></div></div></div>
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon cyan"><i class="bi bi-lightning"></i></div><div class="min-w-0"><span class="kpi-label">Vmp / Imp</span><div class="kpi-value">598 <span class="kpi-unit">V · 10.73 A</span></div><small class="text-muted">Reference 642 V · 12.40 A</small></div></div></div></div>
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon green"><i class="bi bi-thermometer-half"></i></div><div class="min-w-0"><span class="kpi-label">Hottest module</span><div class="kpi-value">52.8 <span class="kpi-unit">°C</span></div><small class="text-muted">P08 · string average 48.6°C</small></div></div></div></div>
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon teal"><i class="bi bi-shield-check"></i></div><div class="min-w-0"><span class="kpi-label">Diagnosis</span><div class="kpi-value"><span style="font-size:1.25rem">Partial shading</span></div><small class="text-muted">Bypass step at ~480 V · not a fault</small></div></div></div></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-xl-8">
+        <div class="power-card h-100">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <div><h3 class="section-title">IV Curve — STR-037 vs Reference</h3><p class="text-muted small mb-0">Amber: measured shaded string. Cyan dashed: healthy reference. Teal: reference power curve. Dots mark maximum power points.</p></div>
+            <span class="energy-badge warn">Bypass-diode step</span>
+          </div>
+          <div class="iv-wrap mt-2"><svg class="iv-svg" id="ivCurveSvg" role="img" aria-label="IV curve showing a shading step for string 037 compared with a healthy reference string"></svg></div>
+          <div class="row g-2 text-center border-top pt-3">
+            <div class="col-6 col-md-3"><div class="mini-stat"><span class="kpi-label">Voc</span><strong>796 V</strong><small class="d-block text-muted">Ref 812 V</small></div></div>
+            <div class="col-6 col-md-3"><div class="mini-stat"><span class="kpi-label">Isc</span><strong>12.6 A</strong><small class="d-block text-muted">Ref 13.9 A</small></div></div>
+            <div class="col-6 col-md-3"><div class="mini-stat"><span class="kpi-label">Fill factor</span><strong>0.64</strong><small class="d-block text-muted">Ref 0.71</small></div></div>
+            <div class="col-6 col-md-3"><div class="mini-stat"><span class="kpi-label">Energy lost today</span><strong>~9.8 kWh</strong><small class="d-block text-muted">≈ Rp 14,200</small></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-4">
+        <div class="power-card h-100">
+          <h3 class="section-title">What this means</h3>
+          <p class="small">The step near 480 V is the signature of bypass diodes conducting around three shaded modules (P07–P09). The string is safe and still producing, but it will lose roughly <strong>1.54 kW</strong> whenever the vent-stack shadow crosses Block B (about 10:30–13:00).</p>
+          <h4 class="h6 fw-bold">Recommended actions</h4>
+          <ol class="small ps-3">
+            <li>Confirm the shadow source on site (vent stack, Block B west edge).</li>
+            <li>Check P07–P09 junction boxes during the next cleaning round.</li>
+            <li>Consider re-stringing P07–P09 to MPPT-16 if the shadow is permanent.</li>
+          </ol>
+          <div class="tariff-note"><strong>Estimated recovery:</strong> re-stringing restores ~9.8 kWh/day, about Rp 4.1 M/year at the I-3 tariff. See <a href="energy-billing.html">Energy Billing</a>.</div>
+          <button class="btn btn-teal-hg btn-sm w-100 mt-3" data-action="demo-toast" data-toast-title="Work order (demo)" data-toast-body="In production this creates a maintenance ticket for STR-037.">Create work order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="power-card">
+      <div class="d-flex flex-wrap justify-content-between gap-2"><div><h3 class="section-title">Module Telemetry — STR-037 (20 modules)</h3><p class="text-muted small mb-0">Module-level voltage and temperature from string optimizers (demo). Shaded modules run hotter and contribute less voltage.</p></div><span class="energy-badge neutral">Optimizer data · 5 min</span></div>
+      <div class="table-responsive">
+        <table class="table hg-table table-hover align-middle mb-0">
+          <thead><tr><th>Module</th><th>Voltage</th><th>Current</th><th>Temperature</th><th>Status</th></tr></thead>
+          <tbody><tr><td><strong>P01</strong></td><td>32.2 V</td><td>10.73 A</td><td>48.2°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P02</strong></td><td>32.4 V</td><td>10.73 A</td><td>48.6°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P03</strong></td><td>32.6 V</td><td>10.73 A</td><td>49.0°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P04</strong></td><td>32.0 V</td><td>10.73 A</td><td>49.4°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P05</strong></td><td>32.2 V</td><td>10.73 A</td><td>47.8°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P06</strong></td><td>32.4 V</td><td>10.73 A</td><td>48.2°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P07</strong></td><td>28.4 V</td><td>10.73 A</td><td>52.8°C</td><td><span class="energy-badge warn">Bypass diode</span></td></tr><tr><td><strong>P08</strong></td><td>28.4 V</td><td>10.73 A</td><td>52.8°C</td><td><span class="energy-badge warn">Bypass diode</span></td></tr><tr><td><strong>P09</strong></td><td>28.4 V</td><td>10.73 A</td><td>52.8°C</td><td><span class="energy-badge warn">Bypass diode</span></td></tr><tr><td><strong>P10</strong></td><td>32.4 V</td><td>10.73 A</td><td>47.8°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P11</strong></td><td>32.6 V</td><td>10.73 A</td><td>48.2°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P12</strong></td><td>32.0 V</td><td>10.73 A</td><td>48.6°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P13</strong></td><td>32.2 V</td><td>10.73 A</td><td>49.0°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P14</strong></td><td>32.4 V</td><td>10.73 A</td><td>49.4°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P15</strong></td><td>32.6 V</td><td>10.73 A</td><td>47.8°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P16</strong></td><td>32.0 V</td><td>10.73 A</td><td>48.2°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P17</strong></td><td>32.2 V</td><td>10.73 A</td><td>48.6°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P18</strong></td><td>32.4 V</td><td>10.73 A</td><td>49.0°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P19</strong></td><td>32.6 V</td><td>10.73 A</td><td>49.4°C</td><td><span class="energy-badge ok">Normal</span></td></tr><tr><td><strong>P20</strong></td><td>32.0 V</td><td>10.73 A</td><td>47.8°C</td><td><span class="energy-badge ok">Normal</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    </main>
+  <%- include('partials/footer') %>
+  <%- include('partials/scripts') %>
+</body>
+</html>

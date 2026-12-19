@@ -1,0 +1,76 @@
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/sidebar') %>
+  <%- include('partials/topbar') %>
+  <main class="hg-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2 hg-page-head">
+      <div>
+        <h2 class="h4 fw-bold mb-1">Reports & Analytics</h2>
+        <p class="text-muted small mb-0">Production, performance ratio, and exportable data packs. CSV buttons generate real files from the demo dataset in your browser.</p>
+      </div>
+      <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="printReport"><i class="bi bi-printer me-1"></i>Print report</button><button class="btn btn-solar btn-sm" id="exportMonthlyCsv"><i class="bi bi-download me-1"></i>Monthly CSV</button></div>
+    </div>
+    <div class="report-kpi-strip mb-4">
+      <div class="power-card"><span class="kpi-label">Dec production (MTD)</span><div class="kpi-value" style="font-size:1.5rem">88.45 <span class="kpi-unit">MWh</span></div><small class="text-muted">4,655 kWh/day average</small></div>
+      <div class="power-card"><span class="kpi-label">Best day (14 d)</span><div class="kpi-value" style="font-size:1.5rem">5,412 <span class="kpi-unit">kWh</span></div><small class="text-muted">Dec 18 · PR 83.4%</small></div>
+      <div class="power-card"><span class="kpi-label">Availability</span><div class="kpi-value" style="font-size:1.5rem"><span data-kpi="availability">99.2</span> <span class="kpi-unit">%</span></div><small class="text-muted">120 strings · 0 offline</small></div>
+      <div class="power-card"><span class="kpi-label">Specific yield (Dec)</span><div class="kpi-value" style="font-size:1.5rem">3.88 <span class="kpi-unit">kWh/kWp/d</span></div><small class="text-muted">Wet-season month</small></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-xl-8">
+        <div class="power-card h-100">
+          <div class="d-flex flex-wrap justify-content-between gap-2"><div><h3 class="section-title">Daily Production — Last 14 Days</h3><p class="text-muted small mb-0">Dec 19 bar is production so far (2,568 kWh); the cyan dot is today's 5,925 kWh clear-sky forecast.</p></div><button class="btn btn-outline-secondary btn-sm align-self-start" id="exportDailyCsv"><i class="bi bi-download me-1"></i>Daily CSV</button></div>
+          <div id="dailyChart" class="chart-box" role="img" aria-label="Bar chart of daily solar production for the last 14 days"></div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-4">
+        <div class="power-card h-100">
+          <h3 class="section-title">Performance Ratio Trend</h3>
+          <p class="text-muted small">Weekly PR against the 80% IEC 61724 reference line. Dips track cloudy weeks, not equipment faults.</p>
+          <div id="prChart" class="chart-box-sm" role="img" aria-label="Line chart of weekly performance ratio"></div>
+          <div class="d-flex justify-content-between border-top pt-2 small"><span class="text-muted">6-week average</span><strong>83.1%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-xl-7">
+        <div class="power-card h-100">
+          <h3 class="section-title">Monthly Generation vs Self-Consumption</h3>
+          <p class="text-muted small">August–December 2026. December is month-to-date, so its bars are shorter by design.</p>
+          <div id="monthlyChart" class="chart-box-sm" role="img" aria-label="Bar chart comparing monthly generation and self-consumption"></div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-5">
+        <div class="power-card h-100">
+          <h3 class="section-title">Loss Waterfall (December)</h3>
+          <p class="text-muted small">Where the theoretical yield goes. Shading and soiling are the two losses you can still recover.</p>
+          <div class="table-responsive">
+            <table class="table hg-table align-middle mb-0">
+              <tbody>
+                <tr><td>Theoretical (irradiance)</td><td><strong>106.2 MWh</strong></td><td>100%</td></tr>
+                <tr><td>Temperature loss</td><td>-7.4 MWh</td><td>93.0%</td></tr>
+                <tr><td>Soiling loss</td><td>-1.9 MWh</td><td>91.2%</td></tr>
+                <tr><td>Shading loss (STR-037)</td><td>-0.3 MWh</td><td>90.9%</td></tr>
+                <tr><td>Inverter + wiring</td><td>-2.4 MWh</td><td>88.6%</td></tr>
+                <tr><td>Availability / clipping</td><td>-5.8 MWh</td><td>83.1% PR</td></tr>
+                <tr><th>Metered AC output</th><th>88.45 MWh</th><th>—</th></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-4"><div class="export-card"><h3 class="h6 fw-bold"><i class="bi bi-filetype-csv me-1"></i>Daily production pack</h3><p class="small text-muted">14 days of daily kWh, ready for spreadsheet analysis.</p><button class="btn btn-teal-hg btn-sm" data-action="demo-toast" data-toast-title="Tip" data-toast-body="Use the Daily CSV button on the chart card above — it generates the same file.">How to export</button></div></div>
+      <div class="col-12 col-md-4"><div class="export-card"><h3 class="h6 fw-bold"><i class="bi bi-file-earmark-bar-graph me-1"></i>Monthly energy & billing</h3><p class="small text-muted">5 periods with consumption, generation, import/export, and IDR benefit.</p><button class="btn btn-teal-hg btn-sm" onclick="document.getElementById('exportMonthlyCsv').click()">Download monthly CSV</button></div></div>
+      <div class="col-12 col-md-4"><div class="export-card"><h3 class="h6 fw-bold"><i class="bi bi-printer me-1"></i>Print / PDF</h3><p class="small text-muted">Print styles hide navigation and expand charts for board packs.</p><button class="btn btn-teal-hg btn-sm" onclick="window.print()">Print this report</button></div></div>
+    </div>
+
+    </main>
+  <%- include('partials/footer') %>
+  <%- include('partials/scripts') %>
+</body>
+</html>

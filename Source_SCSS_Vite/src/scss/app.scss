@@ -1,0 +1,11 @@
+// HelioGrid — Solar Farm & Microgrid SCADA template styles.
+// Build: `npm run build` (Vite) or compile directly with Sass:
+//   sass src/scss/app.scss dist/app.css
+// Partials: _variables (tokens), _layout (shell), _components,
+// _pages, _dark (dark-mode overrides).
+
+@use 'variables';
+@use 'layout';
+@use 'components';
+@use 'pages';
+@use 'dark';

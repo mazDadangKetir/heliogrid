@@ -1,0 +1,19 @@
+<%- include('partials/head') %>
+<body>
+  <main class="hg-404-wrap">
+    <div style="max-width:560px">
+      <div class="hg-404-code" aria-hidden="true">404</div>
+      <h1 class="h4 fw-bold">This feeder is offline</h1>
+      <p class="text-muted">The page you requested does not exist in this HelioGrid demo. The plant itself is fine — 942.8 kW and climbing.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+        <a href="index.html" class="btn btn-solar"><i class="bi bi-speedometer2 me-1"></i>Control Center</a>
+        <a href="solar-arrays.html" class="btn btn-outline-secondary">PV Arrays</a>
+        <a href="documentation.html" class="btn btn-outline-secondary">Documentation</a>
+        <button class="btn btn-light border hg-theme-btn js-theme-toggle" type="button" aria-label="Toggle color theme"><i class="bi bi-moon-stars"></i></button>
+      </div>
+      <p class="small text-muted mt-4 mb-0">HelioGrid v1.0 · Havenara Studio</p>
+    </div>
+  </main>
+  <%- include('partials/scripts') %>
+</body>
+</html>
