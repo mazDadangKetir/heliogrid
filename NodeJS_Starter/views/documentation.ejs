@@ -1,0 +1,177 @@
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/sidebar') %>
+  <%- include('partials/topbar') %>
+  <main class="hg-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2 hg-page-head">
+      <div>
+        <h2 class="h4 fw-bold mb-1">Documentation</h2>
+        <p class="text-muted small mb-0">Setup, structure, data model, theming, ROI math, and credits for HelioGrid v1.0. A standalone copy ships in Documentation/index.html.</p>
+      </div>
+      <div class="d-flex gap-2"><a href="index.html" class="btn btn-solar btn-sm"><i class="bi bi-speedometer2 me-1"></i>Control Center</a></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-12 col-xl-3">
+        <div class="docs-toc">
+          <div class="power-card flush">
+            <div class="p-3 border-bottom"><strong>Contents</strong></div>
+            <div class="list-group list-group-flush"><a class="list-group-item list-group-item-action" href="#overview">Overview</a><a class="list-group-item list-group-item-action" href="#quick-start">Quick Start</a><a class="list-group-item list-group-item-action" href="#structure">Package Structure</a><a class="list-group-item list-group-item-action" href="#pages">Pages Guide</a><a class="list-group-item list-group-item-action" href="#data">Demo Data & Consistency</a><a class="list-group-item list-group-item-action" href="#theming">Theming & Dark Mode</a><a class="list-group-item list-group-item-action" href="#charts">Charts & IV Curve</a><a class="list-group-item list-group-item-action" href="#roi">ROI Model & Tariffs</a><a class="list-group-item list-group-item-action" href="#node">Node.js Starter</a><a class="list-group-item list-group-item-action" href="#vite">SCSS + Vite Build</a><a class="list-group-item list-group-item-action" href="#customize">Customization Checklist</a><a class="list-group-item list-group-item-action" href="#accessibility">Accessibility & Browsers</a><a class="list-group-item list-group-item-action" href="#credits">Credits & Licenses</a><a class="list-group-item list-group-item-action" href="#support">Support & Changelog</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-9">
+        <div class="power-card docs-body">
+<h2 id="overview">Overview</h2>
+<p><strong>HelioGrid</strong> is a solar farm &amp; microgrid SCADA dashboard template for plant operators, EPC monitoring teams, and clean-tech developers. It ships as three equivalent builds of the same 10 pages:</p>
+<ul>
+  <li><strong>Static HTML</strong> (<code>HTML/</code>) — open and use, no build step, works fully offline.</li>
+  <li><strong>Node.js starter</strong> (<code>NodeJS_Starter/</code>) — Express + EJS serving every page with mock plant data.</li>
+  <li><strong>SCSS + Vite source</strong> (<code>Source_SCSS_Vite/</code>) — modular SCSS partials and a Vite multi-page build.</li>
+</ul>
+<p>Every library and font is bundled locally (Bootstrap 5.3, Bootstrap Icons, ApexCharts, Plus Jakarta Sans). There are <strong>no CDN requests</strong>; the template renders identically offline. All demo data is fictional but internally consistent — power balances, billing math, and ROI defaults agree across pages (see <a href="#data">Demo Data</a>).</p>
+<div class="alert alert-info"><strong>Live demo:</strong> after the repository pull request is merged, the demo is served from GitHub Pages at <code>mazdadangketir.github.io/heliogrid</code>. Until then, open <code>HTML/index.html</code> locally.</div>
+
+<h2 id="quick-start">Quick Start</h2>
+<h3>1. Static HTML (fastest)</h3>
+<p>Open <code>HTML/index.html</code> in any modern browser, or serve the folder with any static host. No server or build step is required.</p>
+<div class="hg-codeblock"><code># optional local server
+npx serve HTML
+# then open http://localhost:3000</code></div>
+<h3>2. Node.js starter</h3>
+<div class="hg-codeblock"><code>cd NodeJS_Starter
+npm install
+npm start
+# open http://localhost:3000</code></div>
+<h3>3. SCSS + Vite</h3>
+<div class="hg-codeblock"><code>cd Source_SCSS_Vite
+npm install
+npm run dev     # preview with hot reload
+npm run build   # compile all pages to dist/</code></div>
+
+<h2 id="structure">Package Structure</h2>
+<div class="hg-codeblock"><code>HelioGrid/
+├── HTML/                      Static HTML version (offline-ready)
+│   ├── index.html               Control Center
+│   ├── solar-arrays.html        PV Arrays &amp; Strings
+│   ├── panel-detail.html        Panel / string diagnostics (IV curve)
+│   ├── battery-storage.html     BESS storage
+│   ├── energy-billing.html      Billing &amp; ROI calculator
+│   ├── reports.html             Reports &amp; analytics
+│   ├── settings.html            Plant settings
+│   ├── ui-elements.html         Design system
+│   ├── login.html               Sign-in (demo)
+│   ├── 404.html                 Not-found page
+│   ├── documentation.html       This guide, in-template
+│   └── assets/
+│       ├── css/app.css          Compiled template styles
+│       ├── js/data.js           Demo dataset (single source of truth)
+│       ├── js/main.js           Theme, charts, tables, calculator
+│       └── vendor/              Bootstrap, Icons, ApexCharts, fonts
+├── NodeJS_Starter/            Express + EJS starter (mock data)
+├── Source_SCSS_Vite/          SCSS partials + Vite build
+├── Documentation/             Standalone copy of this guide
+├── LICENSE.md                 Havenara Commercial License
+├── CREDITS.md                 Third-party licenses
+└── README.md                  Package overview</code></div>
+
+<h2 id="pages">Pages Guide</h2>
+<div class="table-responsive"><table class="table hg-table table-hover align-middle">
+<thead><tr><th>Page</th><th>What it shows</th><th>Key interactions</th></tr></thead>
+<tbody>
+<tr><td><strong>Control Center</strong></td><td>SVG power-flow diagram, generation vs irradiance, SoC gauge, inverter table, alerts</td><td>Live drift every 5 s, SCADA sync toast</td></tr>
+<tr><td><strong>PV Arrays &amp; Strings</strong></td><td>48-MPPT matrix, block chart, 120-string telemetry</td><td>Search, block/alert filter, pagination, CSV export</td></tr>
+<tr><td><strong>Panel Detail</strong></td><td>IV curve (local SVG), module telemetry, shading diagnosis</td><td>Run IV trace (demo)</td></tr>
+<tr><td><strong>BESS Storage</strong></td><td>SoC curve, SoH gauge, 4 rack cards with cell balance, HVAC</td><td>—</td></tr>
+<tr><td><strong>Energy Billing</strong></td><td>I-3 tariff balance, billing history, ROI calculator</td><td>Live payback / IRR / cash-flow curve</td></tr>
+<tr><td><strong>Reports</strong></td><td>Daily/monthly production, PR trend, loss waterfall</td><td>CSV exports, print styles</td></tr>
+<tr><td><strong>Settings</strong></td><td>Profile, thresholds, tariff basis, notifications, theme</td><td>Save to localStorage (demo)</td></tr>
+<tr><td><strong>UI Elements</strong></td><td>Tokens, typography, components, icon gallery</td><td>Click-to-copy swatches &amp; icons</td></tr>
+<tr><td><strong>Login / 404</strong></td><td>Branded sign-in demo and not-found page</td><td>Password visibility toggle</td></tr>
+</tbody></table></div>
+
+<h2 id="data">Demo Data &amp; Consistency</h2>
+<p>The demo plant is the fictional <strong>Aurora Industrial Solar Plant</strong>: 1.2 MWp DC (2,400 × 500 Wp), 4 × 250 kW inverters, 120 strings on 48 MPPT inputs, and a 500 kWh / 250 kW LiFePO₄ BESS. The snapshot is 11:42 on a clear day.</p>
+<ul>
+  <li><strong>Power balance:</strong> 762.8 kW factory load + 180.0 kW BESS charging = 942.8 kW inverter output (955.1 kW DC in, 98.7% efficiency). Block powers sum to 955.1 kW; inverter AC outputs sum to 942.8 kW.</li>
+  <li><strong>Energy:</strong> 2,568.4 kWh generated so far = 1,984.4 kWh direct load + 584.0 kWh BESS charging + 0 kWh export. Forecast 5,925 kWh; yesterday 5,412 kWh at 83.4% PR.</li>
+  <li><strong>Alerts agree everywhere:</strong> A-1042 STR-037 shading (-19.3%), A-1043 STR-058 soiling, A-1044 BESS-03 cell delta 42 mV.</li>
+  <li><strong>Source of truth:</strong> static build reads <code>assets/js/data.js</code> (<code>window.HELIO_DATA</code>); the Node starter injects the same shape from <code>data/plant.js</code>. KPI text in HTML matches the dataset, and JavaScript hydrates <code>[data-kpi]</code> / <code>[data-live]</code> values from it, so pages cannot drift apart.</li>
+</ul>
+<p>To connect real telemetry, replace the dataset values (or fetch them from your SCADA API and assign <code>window.HELIO_DATA</code> before <code>main.js</code> runs). Keep the same keys; charts and tables read them by name.</p>
+
+<h2 id="theming">Theming &amp; Dark Mode</h2>
+<p>HelioGrid's identity is solar amber (<code>#F59E0B</code> / <code>#FBBF24</code>) with deep teal (<code>#0F766E</code> / <code>#14B8A6</code>) on obsidian navy. Tokens live in two synced places:</p>
+<ul>
+  <li><strong>SCSS:</strong> <code>Source_SCSS_Vite/src/scss/_variables.scss</code> — edit and rebuild (Vite), or recompile with Sass to refresh <code>HTML/assets/css/app.css</code>.</li>
+  <li><strong>CSS variables:</strong> <code>--hg-*</code> custom properties in the compiled CSS — override them in your own stylesheet for a no-build rebrand.</li>
+</ul>
+<p>Dark mode uses Bootstrap color modes (<code>data-bs-theme</code> on <code>&lt;html&gt;</code>). A tiny inline script in each page head applies the saved theme before first paint (no flash), falling back to <code>prefers-color-scheme</code>. The topbar toggle and Settings radios persist the choice in <code>localStorage</code> under <code>heliogrid-theme</code>; ApexCharts recolor automatically. The sidebar stays dark in both themes by design (SCADA console convention).</p>
+
+<h2 id="charts">Charts &amp; IV Curve</h2>
+<ul>
+  <li><strong>ApexCharts</strong> (bundled locally) powers generation, gauges, donut, SoC curve, billing, reports, and ROI charts. Chart builders live in <code>assets/js/main.js</code> (<code>initCharts</code>, <code>initBilling</code>) and register with the theme module so dark-mode toggles recolor them.</li>
+  <li><strong>Power-flow diagram</strong> is hand-authored inline SVG with animated dash flow (disabled under <code>prefers-reduced-motion</code>). Flow labels update with the live drift.</li>
+  <li><strong>IV curve</strong> is generated as local SVG by <code>initIvCurve</code>: a smooth single-diode-style reference curve plus a bypass-diode step for the shaded string, with MPP markers. Replace the model functions with measured trace arrays for production use.</li>
+  <li><strong>String table</strong> data is generated deterministically (fixed seed) so every load shows identical telemetry; alert strings STR-037/058/091 are pinned overrides.</li>
+</ul>
+
+<h2 id="roi">ROI Model &amp; Tariffs</h2>
+<p>The calculator models annual cash flow for up to 30 years:</p>
+<div class="hg-codeblock"><code>generation(year) = capacity × yield × (1 − degradation)^(year−1)
+tariff(year)     = tariff × (1 + escalation)^(year−1)
+savings          = self-consumed × tariff + exported × tariff × exportCredit%
+net              = savings − capex × O&M%
+payback          = first year cumulative net ≥ 0 (interpolated)
+IRR              = rate where NPV(net cash flows) = 0 (bisection)</code></div>
+<p>Defaults: 1,200 kWp, Rp 12,000,000/kWp capex, 1,450 kWh/kWp/year, PLN I-3 Rp 1,445/kWh, 94% self-consumption, 65% export credit, 0.5%/yr degradation, 1% O&amp;M, 3% tariff escalation → payback ≈ 6 years. Financing, tax, carbon revenue, and demand-charge (kVA) savings are excluded; treat results as screening estimates, not bankable studies. Always confirm current PLN tariff schedules and net-metering rules for your contract class.</p>
+
+<h2 id="node">Node.js Starter</h2>
+<p><code>NodeJS_Starter/server.js</code> is an Express + EJS app that serves all 10 pages (plus documentation) from <code>views/</code> with shared partials (<code>views/partials/</code>) and mock data from <code>data/plant.js</code>. Static assets are served from <code>public/assets/</code>. Routes mirror the static filenames (<code>/solar-arrays.html</code> etc. also work), unknown paths render the 404 view, and <code>/health</code> returns a JSON liveness check. Set <code>PORT</code> to change the port (default 3000). The starter is a front-end shell with mock data — connect <code>data/plant.js</code> to your historian/SCADA API for production.</p>
+
+<h2 id="vite">SCSS + Vite Build</h2>
+<p><code>Source_SCSS_Vite/</code> contains modular SCSS (<code>_variables</code>, <code>_layout</code>, <code>_components</code>, <code>_pages</code>, <code>_dark</code>, entry <code>app.scss</code>), the same <code>main.js</code>/<code>data.js</code> as ES modules, page HTML wired to the SCSS entry, and vendor libraries under <code>public/vendor/</code>. <code>vite.config.js</code> builds every page to <code>dist/</code>. The static <code>HTML/assets/css/app.css</code> is compiled from these exact partials with Sass, so both builds share one style source.</p>
+
+<h2 id="customize">Customization Checklist</h2>
+<ol>
+  <li><strong>Rebrand:</strong> edit SCSS tokens (or <code>--hg-*</code> variables), swap the sidebar brand text/icon and favicon.</li>
+  <li><strong>Plant data:</strong> replace <code>data.js</code> / <code>data/plant.js</code> values; keep keys stable. Update static KPI fallback text to match.</li>
+  <li><strong>Tariffs:</strong> set tariff, export credit, and FX in the dataset and Settings defaults.</li>
+  <li><strong>Auth:</strong> the login page is a demo shell — wire it to your identity provider; never ship demo credentials.</li>
+  <li><strong>Controls:</strong> Sync/Dispatch/work-order buttons show demo toasts. Connect them to your SCADA backend with proper authorization and audit logging before enabling real control.</li>
+  <li><strong>Exports:</strong> CSV buttons generate files client-side from the dataset — point them at server endpoints for large histories.</li>
+</ol>
+
+<h2 id="accessibility">Accessibility &amp; Browsers</h2>
+<ul>
+  <li>Semantic landmarks (<code>aside</code>/<code>header</code>/<code>main</code>/<code>footer</code>), aria labels on icon buttons, gauges, and charts (<code>role="img"</code> with text alternatives).</li>
+  <li>Keyboard: Esc closes the mobile sidebar; all controls are native buttons/inputs/links.</li>
+  <li><code>prefers-reduced-motion</code> disables pulse and flow animations.</li>
+  <li>Tested at 320 px, 390 px, and 1280 px widths with zero horizontal overflow; tables scroll within their cards on small screens.</li>
+  <li>Targets evergreen Chrome, Edge, Firefox, and Safari. No build-time browser matrix is required for the static build.</li>
+</ul>
+
+<h2 id="credits">Credits &amp; Licenses</h2>
+<div class="table-responsive"><table class="table hg-table align-middle">
+<thead><tr><th>Component</th><th>Version</th><th>License</th></tr></thead>
+<tbody>
+<tr><td>Bootstrap</td><td>5.3.3</td><td>MIT</td></tr>
+<tr><td>Bootstrap Icons</td><td>1.11.3</td><td>MIT</td></tr>
+<tr><td>ApexCharts</td><td>3.54.1</td><td>MIT</td></tr>
+<tr><td>Plus Jakarta Sans</td><td>Fontsource 5.x</td><td>SIL Open Font License 1.1</td></tr>
+<tr><td>Express / EJS (starter)</td><td>4.x / 3.x</td><td>MIT / Apache-2.0</td></tr>
+<tr><td>Vite / Sass (build)</td><td>5.x / 1.x</td><td>MIT</td></tr>
+</tbody></table></div>
+<p>Third-party components remain under their own licenses (see <code>CREDITS.md</code>). HelioGrid itself is licensed under the <strong>Havenara Commercial License</strong> (<code>LICENSE.md</code>): Regular = one end product, Extended = multiple end products; redistribution of the template source is not permitted under either license.</p>
+
+<h2 id="support">Support &amp; Changelog</h2>
+<p><strong>v1.0 (19 December 2026)</strong> — Havenara reproduction of the HelioGrid concept: 10 pages, full dark mode, local vendors, consistent demo dataset, SCSS/Vite source, Express+EJS starter, IV-curve diagnostics, ROI calculator, CSV exports, and this guide. Replaces the October 2026 prototype package (6 thin CDN-dependent pages).</p>
+<p>For support, contact Havenara Studio through your purchase storefront (Envato / Gumroad / Codester / Lynk.id) with your order ID and a description of the issue. Please include the page name and browser when reporting layout problems.</p>
+</div>
+      </div>
+    </div>
+
+    </main>
+  <%- include('partials/footer') %>
+  <%- include('partials/scripts') %>
+</body>
+</html>

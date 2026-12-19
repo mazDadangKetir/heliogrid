@@ -1,0 +1,33 @@
+<aside class="hg-sidebar" id="helioSidebar" aria-label="Main navigation">
+    <div class="brand-box">
+      <div class="brand-icon" aria-hidden="true"><i class="bi bi-sun-fill"></i></div>
+      <div class="d-flex flex-column lh-1">
+        <span class="fs-5 fw-bold text-white">HELIO<span style="color:#fbbf24">GRID</span></span>
+        <small style="font-size:.65rem;color:#9db8b2">Solar & Microgrid SCADA</small>
+      </div>
+    </div>
+    <div class="hg-nav-label">Power Operations</div>
+    <nav class="nav flex-column">
+      <a class="nav-link<%= active === 'index.html' ? ' active' : '' %>" href="index.html"<% if (active === 'index.html') { %> aria-current="page"<% } %>><i class="bi bi-speedometer2"></i><span>Control Center</span></a>
+      <a class="nav-link<%= active === 'solar-arrays.html' ? ' active' : '' %>" href="solar-arrays.html"<% if (active === 'solar-arrays.html') { %> aria-current="page"<% } %>><i class="bi bi-grid-3x3-gap"></i><span>PV Arrays & Strings</span><span class="nav-badge">3</span></a>
+      <a class="nav-link<%= active === 'panel-detail.html' ? ' active' : '' %>" href="panel-detail.html"<% if (active === 'panel-detail.html') { %> aria-current="page"<% } %>><i class="bi bi-graph-up"></i><span>Panel Detail</span></a>
+    </nav>
+    <div class="hg-nav-label">Energy & Finance</div>
+    <nav class="nav flex-column">
+      <a class="nav-link<%= active === 'battery-storage.html' ? ' active' : '' %>" href="battery-storage.html"<% if (active === 'battery-storage.html') { %> aria-current="page"<% } %>><i class="bi bi-battery-charging"></i><span>BESS Storage</span></a>
+      <a class="nav-link<%= active === 'energy-billing.html' ? ' active' : '' %>" href="energy-billing.html"<% if (active === 'energy-billing.html') { %> aria-current="page"<% } %>><i class="bi bi-currency-dollar"></i><span>Energy Billing</span></a>
+      <a class="nav-link<%= active === 'reports.html' ? ' active' : '' %>" href="reports.html"<% if (active === 'reports.html') { %> aria-current="page"<% } %>><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+    </nav>
+    <div class="hg-nav-label">System</div>
+    <nav class="nav flex-column">
+      <a class="nav-link<%= active === 'settings.html' ? ' active' : '' %>" href="settings.html"<% if (active === 'settings.html') { %> aria-current="page"<% } %>><i class="bi bi-gear"></i><span>Settings</span></a>
+      <a class="nav-link<%= active === 'ui-elements.html' ? ' active' : '' %>" href="ui-elements.html"<% if (active === 'ui-elements.html') { %> aria-current="page"<% } %>><i class="bi bi-palette"></i><span>UI Elements</span></a>
+      <a class="nav-link<%= active === 'documentation.html' ? ' active' : '' %>" href="documentation.html"<% if (active === 'documentation.html') { %> aria-current="page"<% } %>><i class="bi bi-journal-code"></i><span>Documentation</span></a>
+    </nav>
+    <div class="hg-sidebar-foot">
+      <div class="d-flex align-items-center gap-2 mb-1"><span class="pulse-indicator"></span><strong class="text-white">Grid synchronized</strong></div>
+      <div>BESS <span data-kpi="soc">86</span>% · 430 kWh stored<br>Export 0 kW · Import 0 kW</div>
+      <div class="mt-2 small" style="color:#9db8b2">HelioGrid v1.0 · Havenara Studio</div>
+    </div>
+  </aside>
+  <div class="hg-scrim" id="hgScrim" aria-hidden="true"></div>

@@ -1,0 +1,86 @@
+<%- include('partials/head') %>
+<body>
+  <%- include('partials/sidebar') %>
+  <%- include('partials/topbar') %>
+  <main class="hg-content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2 hg-page-head">
+      <div>
+        <h2 class="h4 fw-bold mb-1">PV Arrays & Strings</h2>
+        <p class="text-muted small mb-0">120 strings × 20 modules (500 Wp) across 48 MPPT inputs. Matrix shows MPPT power; the table lists every string with search, filters, and CSV export.</p>
+      </div>
+      <div class="d-flex gap-2"><button class="btn btn-outline-secondary btn-sm" id="exportStrings"><i class="bi bi-download me-1"></i>Export CSV</button><a href="panel-detail.html" class="btn btn-solar btn-sm"><i class="bi bi-graph-up me-1"></i>Inspect STR-037</a></div>
+    </div>
+    <div class="row g-3 mb-4">
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon amber"><i class="bi bi-grid-3x3-gap"></i></div><div class="min-w-0"><span class="kpi-label">Modules online</span><div class="kpi-value">2,400 <span class="kpi-unit">panels</span></div><small class="text-muted">Mono 500 Wp · 1.2 MWp DC · 120 strings</small></div></div></div></div>
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon cyan"><i class="bi bi-lightning-charge"></i></div><div class="min-w-0"><span class="kpi-label">DC bus power</span><div class="kpi-value"><span data-live="pvDc">955.1</span> <span class="kpi-unit">kW</span></div><small class="text-muted">Mean string 7.96 kW · Vmp ~642 V</small></div></div></div></div>
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon green"><i class="bi bi-bullseye"></i></div><div class="min-w-0"><span class="kpi-label">MPPT efficiency</span><div class="kpi-value">99.1 <span class="kpi-unit">%</span></div><small class="text-muted">48 / 48 trackers locked</small></div></div></div></div>
+<div class="col-12 col-sm-6 col-xl-3"><div class="power-card h-100"><div class="d-flex gap-3"><div class="kpi-icon teal"><i class="bi bi-droplet-half"></i></div><div class="min-w-0"><span class="kpi-label">Soiling loss</span><div class="kpi-value">1.8 <span class="kpi-unit">%</span></div><small class="text-muted">Plant average · Block C watch at 3.1%</small></div></div></div></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-xl-8">
+        <div class="power-card h-100">
+          <div class="d-flex flex-wrap justify-content-between gap-2">
+            <div><h3 class="section-title">MPPT Matrix (48 inputs)</h3><p class="text-muted small mb-0">Each cell is one MPPT input (2–3 strings). Amber = optimal, teal = good, yellow = watch, red = derated.</p></div>
+            <span class="energy-badge warn">3 inputs flagged</span>
+          </div>
+          <div class="string-matrix mt-3" id="mpptMatrix" role="img" aria-label="Matrix of 48 MPPT inputs with power values"></div>
+          <div class="d-flex flex-wrap gap-2 mt-3 small">
+            <span class="energy-badge warn">M15 · STR-037 shading</span>
+            <span class="energy-badge info">M24 · STR-058 soiling</span>
+            <span class="energy-badge info">M37 · STR-091 connector</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-xl-4">
+        <div class="power-card h-100">
+          <h3 class="section-title">Power by Block</h3>
+          <p class="text-muted small">DC power per array block. Blocks sum to the 955.1 kW plant total.</p>
+          <div id="blockChart" class="chart-box-sm" role="img" aria-label="Bar chart of DC power by array block"></div>
+          <ul class="list-unstyled small mb-0">
+            <li class="d-flex justify-content-between py-1 border-bottom"><span><strong>Block A</strong> · Rooftop · 36 strings</span><strong>289.4 kW</strong></li>
+            <li class="d-flex justify-content-between py-1 border-bottom"><span><strong>Block B</strong> · Rooftop · 32 strings</span><strong>248.7 kW</strong></li>
+            <li class="d-flex justify-content-between py-1 border-bottom"><span><strong>Block C</strong> · Carport · 28 strings</span><strong>219.8 kW</strong></li>
+            <li class="d-flex justify-content-between py-1"><span><strong>Block D</strong> · Ground · 24 strings</span><strong>197.2 kW</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="power-card">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div><h3 class="section-title">String Telemetry</h3><p class="text-muted small mb-0" id="stringCount">Showing strings…</p></div>
+        <div class="d-flex flex-wrap gap-2">
+          <div class="input-group" style="max-width:240px"><span class="input-group-text"><i class="bi bi-search"></i></span><input type="search" class="form-control" id="stringSearch" placeholder="Search STR, block, MPPT…" aria-label="Search strings"></div>
+          <select class="form-select" id="stringFilter" style="max-width:200px" aria-label="Filter strings">
+            <option value="all">All strings</option>
+            <option value="alerts">Alerts only</option>
+            <option value="A">Block A</option>
+            <option value="B">Block B</option>
+            <option value="C">Block C</option>
+            <option value="D">Block D</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table hg-table table-hover align-middle mb-0">
+          <thead><tr><th>String</th><th>Block</th><th>Inverter · MPPT</th><th>Vmp</th><th>Imp</th><th>Output</th><th>Deviation</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="stringTableBody"></tbody>
+        </table>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <small class="text-muted">Deviation is measured against the 7.96 kW expected string output at 982 W/m². Alert threshold: -10% (Settings).</small>
+        <div id="stringPager" class="d-flex align-items-center"></div>
+      </div>
+    </div>
+
+    <div class="alert alert-warning d-flex gap-2 mt-4" role="alert">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <div><strong>Shading vs soiling:</strong> STR-037 drops sharply with a bypass-diode step (shading), while STR-058 drifts down gradually (soiling). Open <a href="panel-detail.html" class="alert-link">Panel Detail</a> to compare their IV curves before dispatching a crew.</div>
+    </div>
+
+    </main>
+  <%- include('partials/footer') %>
+  <%- include('partials/scripts') %>
+</body>
+</html>
